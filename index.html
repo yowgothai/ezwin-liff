@@ -90,11 +90,11 @@
     .success-box {
       display: none;
       text-align: center;
-      padding: 20px 8px;
+      padding: 16px 8px 8px;
     }
     .success-icon {
       font-size: 48px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .success-title {
       font-size: 20px;
@@ -106,10 +106,36 @@
       font-size: 15px;
       color: #333;
       line-height: 1.6;
-      margin: 0 0 20px;
+      margin: 0 0 16px;
+    }
+    .oa-hint {
+      background: #F2FBF4;
+      border: 1px solid #C8EBD0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #1E5A2B;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    .add-friend-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: #06C755;
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
     .close-btn {
-      background: #188038;
+      background: #FFFFFF;
+      color: #555;
+      border: 1.5px solid #DDD;
+      font-weight: 600;
+      margin-top: 0;
     }
   </style>
 </head>
@@ -159,6 +185,13 @@
         ข้อมูลของท่านถูกส่งเรียบร้อยแล้ว<br>
         ทีมงานจะรีบติดต่อกลับหาท่านโดยเร็วที่สุดครับ
       </p>
+      <div class="oa-hint">
+        กรุณากดเพิ่มเพื่อน LINE ทางการ <strong>@143jrema</strong><br>
+        เพื่อให้ทีมงานส่งแจ้งเตือนยืนยันสิทธิ์ซอยว่างและติดต่อกลับได้สะดวกครับ
+      </div>
+      <a class="add-friend-btn" href="https://line.me/R/ti/p/@143jrema" id="addFriendBtn">
+        เพิ่มเพื่อน LINE @143jrema
+      </a>
       <button type="button" class="close-btn" id="closeBtn">ปิดหน้าต่าง</button>
     </div>
   </div>
@@ -166,6 +199,7 @@
   <script>
     const LIFF_ID = '2011803638-GOYQi44e';
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxRSGhywfA8zFP_PZnMG8fID9AmVftAQL3yFGmDmlu0fNQYTMnHvrkl-_gRa-JiXruhkw/exec';
+    const OA_FRIEND_URL = 'https://line.me/R/ti/p/@143jrema';
 
     let userProfile = { displayName: '', userId: '' };
 
@@ -183,6 +217,13 @@
     }
 
     initLiff();
+
+    document.getElementById('addFriendBtn').addEventListener('click', function (e) {
+      if (typeof liff !== 'undefined' && liff.isInClient()) {
+        e.preventDefault();
+        liff.openWindow({ url: OA_FRIEND_URL, external: false });
+      }
+    });
 
     document.getElementById('closeBtn').addEventListener('click', function () {
       if (typeof liff !== 'undefined' && liff.isInClient()) {
@@ -253,7 +294,7 @@
         }
       }
 
-      // 3. 切換成明確的成功畫面
+      // 3. 切換成成功畫面（顯示加好友按鈕與提示）
       document.getElementById('formContainer').style.display = 'none';
       document.getElementById('successContainer').style.display = 'block';
     });
