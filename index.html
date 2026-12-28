@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ลงทะเบียนทดลองใช้ฟรี - Ez-Win GO</title>
+  <title>ยินดีต้อนรับหัวหน้าวิน - Ez-Win GO</title>
   <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     body {
       margin: 0;
-      padding: 16px;
+      padding: 14px;
       background: #FFF8F0;
       color: #222;
     }
@@ -18,29 +18,80 @@
       margin: 0 auto;
       background: #FFFFFF;
       border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 4px 16px rgba(242, 117, 7, 0.12);
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(242, 117, 7, 0.14);
     }
-    .badge {
+    .hero-banner {
+      width: 100%;
+      display: block;
+      max-height: 200px;
+      object-fit: cover;
+    }
+    .content {
+      padding: 20px;
+    }
+    .welcome-box {
+      background: linear-gradient(135deg, #FF7A18 0%, #F25C05 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .welcome-box .tag {
       display: inline-block;
-      background: #FFF0E0;
-      color: #E65C00;
+      background: rgba(255, 255, 255, 0.22);
       font-size: 12px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 99px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    h1 {
+    .welcome-box h1 {
       font-size: 20px;
       margin: 0 0 6px;
-      color: #1A1A1A;
+      line-height: 1.35;
     }
-    p.sub {
+    .welcome-box p {
+      font-size: 13px;
+      margin: 0;
+      line-height: 1.5;
+      opacity: 0.96;
+    }
+    .benefits {
+      background: #FFF6EC;
+      border: 1px solid #FFE0BE;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    .benefits-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #C84E00;
+      margin: 0 0 8px;
+    }
+    .benefit-item {
+      font-size: 13px;
+      color: #333;
+      line-height: 1.5;
+      margin-bottom: 5px;
+      display: flex;
+      gap: 6px;
+    }
+    .benefit-item:last-child {
+      margin-bottom: 0;
+    }
+    .form-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1A1A1A;
+      margin: 0 0 4px;
+    }
+    .form-sub {
       font-size: 13px;
       color: #666;
-      margin: 0 0 18px;
-      line-height: 1.5;
+      margin: 0 0 14px;
+      line-height: 1.45;
     }
     label {
       display: block;
@@ -90,7 +141,7 @@
     .success-box {
       display: none;
       text-align: center;
-      padding: 16px 8px 8px;
+      padding: 20px 8px 8px;
     }
     .success-icon {
       font-size: 48px;
@@ -141,58 +192,75 @@
 </head>
 <body>
   <div class="card">
-    <div id="formContainer">
-      <span class="badge">ไม่หักเปอร์เซ็นต์ 0% • ซอยละ 1 วิน</span>
-      <h1>ลงทะเบียนทดลองใช้ฟรี</h1>
-      <p class="sub">กรอกข้อมูลสั้นๆ เพื่อให้ทีมงานเช็กสิทธิ์ซอยว่าง และนัดเข้าไปสอนฟรี 10 นาทีถึงวินครับ</p>
+    <!-- 宣傳橫幅圖片位：將圖片命名為 banner.jpg 上傳至 GitHub 即可自動顯示，未上傳前會自動隱藏 -->
+    <img src="banner.jpg" alt="Ez-Win GO" class="hero-banner" onerror="this.style.display='none'">
 
-      <form id="leadForm">
-        <label for="name">ชื่อ / ชื่อเล่น หัวหน้าวิน *</label>
-        <input type="text" id="name" placeholder="เช่น พี่สมชาย" required>
+    <div class="content">
+      <div id="formContainer">
+        <div class="welcome-box">
+          <span class="tag">สำหรับหัวหน้าวินโดยเฉพาะ</span>
+          <h1>ยินดีต้อนรับสู่ Ez-Win GO</h1>
+          <p>ระบบเรียกวินประจำซอยผ่าน LINE สำหรับผู้โดยสารในพื้นที่ ไม่ต้องโหลดแอปใหม่ ใช้งานง่าย รับงานตรงเข้าวินทันที</p>
+        </div>
 
-        <label for="phone">เบอร์โทรศัพท์ติดต่อหัวหน้าวิน *</label>
-        <input type="tel" id="phone" placeholder="เช่น 0812345678" inputmode="tel" required>
+        <div class="benefits">
+          <div class="benefits-title">สิทธิพิเศษสำหรับหัวหน้าวิน</div>
+          <div class="benefit-item"><span>✅</span><span><strong>ไม่หักเปอร์เซ็นต์ 0%</strong> เงินค่าโดยสารเข้ากระเป๋าวินเต็มจำนวน</span></div>
+          <div class="benefit-item"><span>✅</span><span><strong>ซอยละ 1 วินเท่านั้น</strong> ล็อกสิทธิ์พื้นที่ซอยของท่าน ไม่ให้วินอื่นเข้ามาแย่งงาน</span></div>
+          <div class="benefit-item"><span>✅</span><span><strong>ติดตั้งและสอนฟรีถึงวิน</strong> ใช้เวลาเพียง 10 นาที พร้อมอุปกรณ์ QR Code เริ่มใช้งานได้ทันที</span></div>
+        </div>
 
-        <label for="soi">ชื่อซอย / ชื่อวิน / เขต *</label>
-        <input type="text" id="soi" placeholder="เช่น อุดมสุข 18 / บางนา" required>
+        <div class="form-title">ลงทะเบียนทดลองใช้ฟรี</div>
+        <p class="form-sub">กรอกข้อมูลสั้นๆ เพื่อให้ทีมงานเช็กสิทธิ์ซอยว่าง และนัดเข้าไปสอนฟรีครับ</p>
 
-        <label for="drivers">จำนวนลูกวินโดยประมาณ *</label>
-        <select id="drivers" required>
-          <option value="" disabled selected>เลือกจำนวนรถ</option>
-          <option value="1–10 คัน">1–10 คัน</option>
-          <option value="11–20 คัน">11–20 คัน</option>
-          <option value="21–30 คัน">21–30 คัน</option>
-          <option value="มากกว่า 30 คัน">มากกว่า 30 คัน</option>
-        </select>
+        <form id="leadForm">
+          <label for="name">ชื่อ / ชื่อเล่น หัวหน้าวิน *</label>
+          <input type="text" id="name" placeholder="เช่น พี่สมชาย" required>
 
-        <label for="timeSlot">ช่วงเวลาที่สะดวกให้ทีมงานเข้าไปโชว์ฟรี (10 นาที) *</label>
-        <select id="timeSlot" required>
-          <option value="" disabled selected>เลือกช่วงเวลา</option>
-          <option value="เช้า (08:00-11:00)">เช้า (08:00 - 11:00)</option>
-          <option value="บ่าย (13:00-16:00)">บ่าย (13:00 - 16:00)</option>
-          <option value="เย็น (16:00-18:00)">เย็น (16:00 - 18:00)</option>
-        </select>
+          <label for="phone">เบอร์โทรศัพท์ติดต่อหัวหน้าวิน *</label>
+          <input type="tel" id="phone" placeholder="เช่น 0812345678" inputmode="tel" required>
 
-        <button type="submit" id="submitBtn">ยืนยันลงทะเบียนฟรี</button>
-        <div class="msg" id="statusMsg"></div>
-      </form>
-    </div>
+          <label for="soi">ชื่อซอย / ชื่อวิน / เขต *</label>
+          <input type="text" id="soi" placeholder="เช่น อุดมสุข 18 / บางนา" required>
 
-    <div id="successContainer" class="success-box">
-      <div class="success-icon">✅</div>
-      <h2 class="success-title">ส่งข้อมูลเรียบร้อยแล้ว</h2>
-      <p class="success-text">
-        ข้อมูลของท่านถูกส่งเรียบร้อยแล้ว<br>
-        ทีมงานจะรีบติดต่อกลับหาท่านโดยเร็วที่สุดครับ
-      </p>
-      <div class="oa-hint">
-        กรุณากดเพิ่มเพื่อน LINE ทางการ <strong>@143jrema</strong><br>
-        เพื่อให้ทีมงานส่งแจ้งเตือนยืนยันสิทธิ์ซอยว่างและติดต่อกลับได้สะดวกครับ
+          <label for="drivers">จำนวนลูกวินโดยประมาณ *</label>
+          <select id="drivers" required>
+            <option value="" disabled selected>เลือกจำนวนรถ</option>
+            <option value="1–10 คัน">1–10 คัน</option>
+            <option value="11–20 คัน">11–20 คัน</option>
+            <option value="21–30 คัน">21–30 คัน</option>
+            <option value="มากกว่า 30 คัน">มากกว่า 30 คัน</option>
+          </select>
+
+          <label for="timeSlot">ช่วงเวลาที่สะดวกให้ทีมงานเข้าไปโชว์ฟรี (10 นาที) *</label>
+          <select id="timeSlot" required>
+            <option value="" disabled selected>เลือกช่วงเวลา</option>
+            <option value="เช้า (08:00-11:00)">เช้า (08:00 - 11:00)</option>
+            <option value="บ่าย (13:00-16:00)">บ่าย (13:00 - 16:00)</option>
+            <option value="เย็น (16:00-18:00)">เย็น (16:00 - 18:00)</option>
+          </select>
+
+          <button type="submit" id="submitBtn">ยืนยันลงทะเบียนฟรี</button>
+          <div class="msg" id="statusMsg"></div>
+        </form>
       </div>
-      <a class="add-friend-btn" href="https://line.me/R/ti/p/@143jrema" id="addFriendBtn">
-        เพิ่มเพื่อน LINE @143jrema
-      </a>
-      <button type="button" class="close-btn" id="closeBtn">ปิดหน้าต่าง</button>
+
+      <div id="successContainer" class="success-box">
+        <div class="success-icon">✅</div>
+        <h2 class="success-title">ส่งข้อมูลเรียบร้อยแล้ว</h2>
+        <p class="success-text">
+          ข้อมูลของท่านถูกส่งเรียบร้อยแล้ว<br>
+          ทีมงานจะรีบติดต่อกลับหาท่านโดยเร็วที่สุดครับ
+        </p>
+        <div class="oa-hint">
+          กรุณากดเพิ่มเพื่อน LINE ทางการ <strong>@143jrema</strong><br>
+          เพื่อให้ทีมงานส่งแจ้งเตือนยืนยันสิทธิ์ซอยว่างและติดต่อกลับได้สะดวกครับ
+        </div>
+        <a class="add-friend-btn" href="https://line.me/R/ti/p/@143jrema" id="addFriendBtn">
+          เพิ่มเพื่อน LINE @143jrema
+        </a>
+        <button type="button" class="close-btn" id="closeBtn">ปิดหน้าต่าง</button>
+      </div>
     </div>
   </div>
 
@@ -261,7 +329,6 @@
         timeSlot: document.getElementById('timeSlot').value
       };
 
-      // 1. 寫入 Google 試算表
       try {
         await fetch(SCRIPT_URL, {
           method: 'POST',
@@ -276,7 +343,6 @@
         return;
       }
 
-      // 2. 獨立嘗試發送 LINE 聊天室確認訊息
       if (typeof liff !== 'undefined' && liff.isInClient()) {
         try {
           const confirmText =
@@ -294,7 +360,6 @@
         }
       }
 
-      // 3. 切換成成功畫面（顯示加好友按鈕與提示）
       document.getElementById('formContainer').style.display = 'none';
       document.getElementById('successContainer').style.display = 'block';
     });
