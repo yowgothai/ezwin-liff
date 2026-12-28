@@ -81,45 +81,86 @@
     }
     .msg {
       margin-top: 12px;
-      font-size: 13px;
+      font-size: 14px;
+      font-weight: 600;
       text-align: center;
       color: #D93025;
+      line-height: 1.5;
+    }
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 20px 8px;
+    }
+    .success-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+    .success-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #188038;
+      margin: 0 0 10px;
+    }
+    .success-text {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.6;
+      margin: 0 0 20px;
+    }
+    .close-btn {
+      background: #188038;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <span class="badge">ไม่หักเปอร์เซ็นต์ 0% • ซอยละ 1 วิน</span>
-    <h1>ลงทะเบียนทดลองใช้ฟรี</h1>
-    <p class="sub">กรอกข้อมูลสั้นๆ เพื่อให้ทีมงานเช็กสิทธิ์ซอยว่าง และนัดเข้าไปสอนฟรี 10 นาทีถึงวินครับ</p>
+    <div id="formContainer">
+      <span class="badge">ไม่หักเปอร์เซ็นต์ 0% • ซอยละ 1 วิน</span>
+      <h1>ลงทะเบียนทดลองใช้ฟรี</h1>
+      <p class="sub">กรอกข้อมูลสั้นๆ เพื่อให้ทีมงานเช็กสิทธิ์ซอยว่าง และนัดเข้าไปสอนฟรี 10 นาทีถึงวินครับ</p>
 
-    <form id="leadForm">
-      <label for="name">ชื่อ / ชื่อเล่น หัวหน้าวิน *</label>
-      <input type="text" id="name" placeholder="เช่น พี่สมชาย" required>
+      <form id="leadForm">
+        <label for="name">ชื่อ / ชื่อเล่น หัวหน้าวิน *</label>
+        <input type="text" id="name" placeholder="เช่น พี่สมชาย" required>
 
-      <label for="soi">ชื่อซอย / ชื่อวิน / เขต *</label>
-      <input type="text" id="soi" placeholder="เช่น อุดมสุข 18 / บางนา" required>
+        <label for="phone">เบอร์โทรศัพท์ติดต่อหัวหน้าวิน *</label>
+        <input type="tel" id="phone" placeholder="เช่น 0812345678" inputmode="tel" required>
 
-      <label for="drivers">จำนวนลูกวินโดยประมาณ *</label>
-      <select id="drivers" required>
-        <option value="" disabled selected>เลือกจำนวนรถ</option>
-        <option value="1–10 คัน">1–10 คัน</option>
-        <option value="11–20 คัน">11–20 คัน</option>
-        <option value="21–30 คัน">21–30 คัน</option>
-        <option value="มากกว่า 30 คัน">มากกว่า 30 คัน</option>
-      </select>
+        <label for="soi">ชื่อซอย / ชื่อวิน / เขต *</label>
+        <input type="text" id="soi" placeholder="เช่น อุดมสุข 18 / บางนา" required>
 
-      <label for="timeSlot">ช่วงเวลาที่สะดวกให้ทีมงานเข้าไปโชว์ฟรี (10 นาที) *</label>
-      <select id="timeSlot" required>
-        <option value="" disabled selected>เลือกช่วงเวลา</option>
-        <option value="เช้า (08:00-11:00)">เช้า (08:00 - 11:00)</option>
-        <option value="บ่าย (13:00-16:00)">บ่าย (13:00 - 16:00)</option>
-        <option value="เย็น (16:00-18:00)">เย็น (16:00 - 18:00)</option>
-      </select>
+        <label for="drivers">จำนวนลูกวินโดยประมาณ *</label>
+        <select id="drivers" required>
+          <option value="" disabled selected>เลือกจำนวนรถ</option>
+          <option value="1–10 คัน">1–10 คัน</option>
+          <option value="11–20 คัน">11–20 คัน</option>
+          <option value="21–30 คัน">21–30 คัน</option>
+          <option value="มากกว่า 30 คัน">มากกว่า 30 คัน</option>
+        </select>
 
-      <button type="submit" id="submitBtn">ยืนยันลงทะเบียนฟรี</button>
-      <div class="msg" id="errorMsg"></div>
-    </form>
+        <label for="timeSlot">ช่วงเวลาที่สะดวกให้ทีมงานเข้าไปโชว์ฟรี (10 นาที) *</label>
+        <select id="timeSlot" required>
+          <option value="" disabled selected>เลือกช่วงเวลา</option>
+          <option value="เช้า (08:00-11:00)">เช้า (08:00 - 11:00)</option>
+          <option value="บ่าย (13:00-16:00)">บ่าย (13:00 - 16:00)</option>
+          <option value="เย็น (16:00-18:00)">เย็น (16:00 - 18:00)</option>
+        </select>
+
+        <button type="submit" id="submitBtn">ยืนยันลงทะเบียนฟรี</button>
+        <div class="msg" id="statusMsg"></div>
+      </form>
+    </div>
+
+    <div id="successContainer" class="success-box">
+      <div class="success-icon">✅</div>
+      <h2 class="success-title">ส่งข้อมูลเรียบร้อยแล้ว</h2>
+      <p class="success-text">
+        ข้อมูลของท่านถูกส่งเรียบร้อยแล้ว<br>
+        ทีมงานจะรีบติดต่อกลับหาท่านโดยเร็วที่สุดครับ
+      </p>
+      <button type="button" class="close-btn" id="closeBtn">ปิดหน้าต่าง</button>
+    </div>
   </div>
 
   <script>
@@ -143,53 +184,78 @@
 
     initLiff();
 
+    document.getElementById('closeBtn').addEventListener('click', function () {
+      if (typeof liff !== 'undefined' && liff.isInClient()) {
+        liff.closeWindow();
+      } else {
+        window.close();
+      }
+    });
+
     document.getElementById('leadForm').addEventListener('submit', async function (e) {
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
-      const errBox = document.getElementById('errorMsg');
+      const statusBox = document.getElementById('statusMsg');
       btn.disabled = true;
       btn.textContent = 'กำลังบันทึกข้อมูล...';
-      errBox.textContent = '';
+      statusBox.textContent = '';
+
+      if (!userProfile.userId && typeof liff !== 'undefined' && liff.isLoggedIn()) {
+        try {
+          const profile = await liff.getProfile();
+          userProfile.displayName = profile.displayName || '';
+          userProfile.userId = profile.userId || '';
+        } catch (err) {
+          console.warn('getProfile retry failed:', err);
+        }
+      }
 
       const payload = {
         lineName: userProfile.displayName,
         lineUserId: userProfile.userId,
         name: document.getElementById('name').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
         soi: document.getElementById('soi').value.trim(),
         drivers: document.getElementById('drivers').value,
         timeSlot: document.getElementById('timeSlot').value
       };
 
+      // 1. 寫入 Google 試算表
       try {
         await fetch(SCRIPT_URL, {
           method: 'POST',
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-
-        if (liff.isInClient()) {
-          const confirmText =
-            `✅ ลงทะเบียนทดลองใช้ฟรีแล้ว\n` +
-            `ชื่อ: ${payload.name}\n` +
-            `ซอย/วิน: ${payload.soi}\n` +
-            `จำนวนรถ: ${payload.drivers}\n` +
-            `เวลาที่สะดวก: ${payload.timeSlot}`;
-
-          await liff.sendMessages([
-            { type: 'text', text: confirmText }
-          ]);
-          liff.closeWindow();
-        } else {
-          alert('บันทึกข้อมูลเรียบร้อยครับ ทีมงานจะติดต่อกลับทาง LINE @143jrema โดยเร็วที่สุดครับ');
-          document.getElementById('leadForm').reset();
-          btn.disabled = false;
-          btn.textContent = 'ยืนยันลงทะเบียนฟรี';
-        }
       } catch (err) {
-        errBox.textContent = 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้งครับ';
+        statusBox.textContent = 'เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองใหม่อีกครั้งครับ';
         btn.disabled = false;
         btn.textContent = 'ยืนยันลงทะเบียนฟรี';
+        return;
       }
+
+      // 2. 獨立嘗試發送 LINE 聊天室確認訊息
+      if (typeof liff !== 'undefined' && liff.isInClient()) {
+        try {
+          const confirmText =
+            `✅ ส่งข้อมูลลงทะเบียนทดลองใช้ฟรีแล้ว\n` +
+            `ชื่อ: ${payload.name}\n` +
+            `เบอร์โทร: ${payload.phone}\n` +
+            `ซอย/วิน: ${payload.soi}\n` +
+            `จำนวนรถ: ${payload.drivers}\n` +
+            `เวลาที่สะดวก: ${payload.timeSlot}\n` +
+            `ทีมงานจะรีบติดต่อกลับโดยเร็วที่สุดครับ`;
+
+          await liff.sendMessages([{ type: 'text', text: confirmText }]);
+        } catch (msgErr) {
+          console.warn('sendMessages skipped:', msgErr);
+        }
+      }
+
+      // 3. 切換成明確的成功畫面
+      document.getElementById('formContainer').style.display = 'none';
+      document.getElementById('successContainer').style.display = 'block';
     });
   </script>
 </body>
