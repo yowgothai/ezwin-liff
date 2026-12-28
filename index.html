@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ลงทะเบียนทดลองใช้ฟรี - Ez-Win GO</title>
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #FFF8F0;
+      color: #222;
+    }
+    .card {
+      max-width: 440px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(242, 117, 7, 0.12);
+    }
+    .badge {
+      display: inline-block;
+      background: #FFF0E0;
+      color: #E65C00;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 6px;
+      color: #1A1A1A;
+    }
+    p.sub {
+      font-size: 13px;
+      color: #666;
+      margin: 0 0 18px;
+      line-height: 1.5;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #333;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid #DDD;
+      border-radius: 10px;
+      font-size: 15px;
+      margin-bottom: 14px;
+      background: #FAFAFA;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #F27507;
+      background: #FFF;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #F27507;
+      color: #FFF;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    button:disabled {
+      background: #CCC;
+      cursor: not-allowed;
+    }
+    .msg {
+      margin-top: 12px;
+      font-size: 13px;
+      text-align: center;
+      color: #D93025;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">ไม่หักเปอร์เซ็นต์ 0% • ซอยละ 1 วิน</span>
+    <h1>ลงทะเบียนทดลองใช้ฟรี</h1>
+    <p class="sub">กรอกข้อมูลสั้นๆ เพื่อให้ทีมงานเช็กสิทธิ์ซอยว่าง และนัดเข้าไปสอนฟรี 10 นาทีถึงวินครับ</p>
+
+    <form id="leadForm">
+      <label for="name">ชื่อ / ชื่อเล่น หัวหน้าวิน *</label>
+      <input type="text" id="name" placeholder="เช่น พี่สมชาย" required>
+
+      <label for="soi">ชื่อซอย / ชื่อวิน / เขต *</label>
+      <input type="text" id="soi" placeholder="เช่น อุดมสุข 18 / บางนา" required>
+
+      <label for="drivers">จำนวนลูกวินโดยประมาณ *</label>
+      <select id="drivers" required>
+        <option value="" disabled selected>เลือกจำนวนรถ</option>
+        <option value="1–10 คัน">1–10 คัน</option>
+        <option value="11–20 คัน">11–20 คัน</option>
+        <option value="21–30 คัน">21–30 คัน</option>
+        <option value="มากกว่า 30 คัน">มากกว่า 30 คัน</option>
+      </select>
+
+      <label for="timeSlot">ช่วงเวลาที่สะดวกให้ทีมงานเข้าไปโชว์ฟรี (10 นาที) *</label>
+      <select id="timeSlot" required>
+        <option value="" disabled selected>เลือกช่วงเวลา</option>
+        <option value="เช้า (08:00-11:00)">เช้า (08:00 - 11:00)</option>
+        <option value="บ่าย (13:00-16:00)">บ่าย (13:00 - 16:00)</option>
+        <option value="เย็น (16:00-18:00)">เย็น (16:00 - 18:00)</option>
+      </select>
+
+      <button type="submit" id="submitBtn">ยืนยันลงทะเบียนฟรี</button>
+      <div class="msg" id="errorMsg"></div>
+    </form>
+  </div>
+
+  <script>
+    const LIFF_ID = '2011803638-GOYQi44e';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxRSGhywfA8zFP_PZnMG8fID9AmVftAQL3yFGmDmlu0fNQYTMnHvrkl-_gRa-JiXruhkw/exec';
+
+    let userProfile = { displayName: '', userId: '' };
+
+    async function initLiff() {
+      try {
+        await liff.init({ liffId: LIFF_ID });
+        if (liff.isLoggedIn()) {
+          const profile = await liff.getProfile();
+          userProfile.displayName = profile.displayName || '';
+          userProfile.userId = profile.userId || '';
+        }
+      } catch (err) {
+        console.error('LIFF init failed:', err);
+      }
+    }
+
+    initLiff();
+
+    document.getElementById('leadForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const errBox = document.getElementById('errorMsg');
+      btn.disabled = true;
+      btn.textContent = 'กำลังบันทึกข้อมูล...';
+      errBox.textContent = '';
+
+      const payload = {
+        lineName: userProfile.displayName,
+        lineUserId: userProfile.userId,
+        name: document.getElementById('name').value.trim(),
+        soi: document.getElementById('soi').value.trim(),
+        drivers: document.getElementById('drivers').value,
+        timeSlot: document.getElementById('timeSlot').value
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        if (liff.isInClient()) {
+          const confirmText =
+            `✅ ลงทะเบียนทดลองใช้ฟรีแล้ว\n` +
+            `ชื่อ: ${payload.name}\n` +
+            `ซอย/วิน: ${payload.soi}\n` +
+            `จำนวนรถ: ${payload.drivers}\n` +
+            `เวลาที่สะดวก: ${payload.timeSlot}`;
+
+          await liff.sendMessages([
+            { type: 'text', text: confirmText }
+          ]);
+          liff.closeWindow();
+        } else {
+          alert('บันทึกข้อมูลเรียบร้อยครับ ทีมงานจะติดต่อกลับทาง LINE @143jrema โดยเร็วที่สุดครับ');
+          document.getElementById('leadForm').reset();
+          btn.disabled = false;
+          btn.textContent = 'ยืนยันลงทะเบียนฟรี';
+        }
+      } catch (err) {
+        errBox.textContent = 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้งครับ';
+        btn.disabled = false;
+        btn.textContent = 'ยืนยันลงทะเบียนฟรี';
+      }
+    });
+  </script>
+</body>
+</html>
